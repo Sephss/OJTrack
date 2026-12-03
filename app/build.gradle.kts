@@ -43,4 +43,7 @@ dependencies {
 
     // Circle image
     implementation("de.hdodenhof:circleimageview:3.1.0")
+
+    // image fetching
+    implementation("com.squareup.picasso:picasso:2.8")
 }

@@ -485,6 +485,7 @@
             android:src="@drawable/home_icon" />
 
         <ImageView
+            android:id="@+id/journalBtn"
             android:layout_width="0dp"
             android:layout_height="24dp"
             android:layout_weight="1"

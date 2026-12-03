@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <ImageView
+        android:id="@+id/ivFull"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Journal image"
+        android:scaleType="fitCenter" />
+
+    <ImageView
+        android:id="@+id/btnClose"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_close_circle"
+        android:clickable="true"
+        android:contentDescription="Close"
+        android:focusable="true"
+        android:padding="11dp"
+        android:src="@drawable/ic_close" />
+
+</FrameLayout>

@@ -18,7 +18,18 @@ import com.example.ojtrack.R;
 
 public class DeleteNoteDialog {
 
+    /** Notes usage: unchanged, still works as before. */
     public static void show(Context context, String noteTitle, Runnable onConfirm) {
+        show(context,
+                "Delete this note?",
+                "\u201C" + noteTitle + "\u201D will be permanently deleted. "
+                        + "This can\u2019t be undone.",
+                onConfirm);
+    }
+
+    /** Custom heading + message (used by Journal). */
+    public static void show(Context context, String heading, String messageText,
+                            Runnable onConfirm) {
         Dialog dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_delete_note);
@@ -33,12 +44,13 @@ public class DeleteNoteDialog {
 
         View card = dialog.findViewById(R.id.dialogCard);
         ImageView icon = dialog.findViewById(R.id.ivDialogIcon);
+        TextView title = dialog.findViewById(R.id.tvDialogTitle);
         TextView message = dialog.findViewById(R.id.tvDialogMessage);
         TextView btnCancel = dialog.findViewById(R.id.btnCancel);
         TextView btnConfirm = dialog.findViewById(R.id.btnConfirm);
 
-        message.setText("\u201C" + noteTitle + "\u201D will be permanently deleted. "
-                + "This can\u2019t be undone.");
+        title.setText(heading);
+        message.setText(messageText);
 
         addPressEffect(btnCancel);
         addPressEffect(btnConfirm);

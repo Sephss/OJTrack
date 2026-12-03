@@ -19,7 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.ojtrack.R;
 
 public class HomePage extends AppCompatActivity {
-    private ImageView notesBtn, ojtBtn;
+    private ImageView notesBtn, ojtBtn, journalBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +33,7 @@ public class HomePage extends AppCompatActivity {
         renderWeekBars(weekBars, hours, labels, 6);               // index of today
 
         notesBtn = findViewById(R.id.notesBtn);
+        journalBtn = findViewById(R.id.journalBtn);
         ojtBtn = findViewById(R.id.ojtBtn);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -47,6 +48,12 @@ public class HomePage extends AppCompatActivity {
         });
         ojtBtn.setOnClickListener(d -> {
             Intent intent = new Intent(HomePage.this, OJTHoursPage.class);
+            startActivity(intent);
+            finish();
+        });
+
+        journalBtn.setOnClickListener(f -> {
+            Intent intent = new Intent(HomePage.this, JournalPage.class);
             startActivity(intent);
             finish();
         });
