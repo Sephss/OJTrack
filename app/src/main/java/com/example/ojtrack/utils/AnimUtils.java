@@ -55,4 +55,22 @@ public class AnimUtils {
                 .setDuration(280)
                 .start();
     }
+
+    /** Quick bounce, used when a button changes meaning (Time In -> Time Out). */
+    public static void pop(View v) {
+        v.animate().cancel();
+        v.setScaleX(0.85f);
+        v.setScaleY(0.85f);
+        v.animate().scaleX(1f).scaleY(1f)
+                .setDuration(320)
+                .setInterpolator(new OvershootInterpolator(3f))
+                .start();
+    }
+
+    /** Horizontal shake for invalid input. */
+    public static void shake(View v) {
+        ObjectAnimator.ofFloat(v, View.TRANSLATION_X, 0f, -14f, 14f, -10f, 10f, -5f, 5f, 0f)
+                .setDuration(380)
+                .start();
+    }
 }
