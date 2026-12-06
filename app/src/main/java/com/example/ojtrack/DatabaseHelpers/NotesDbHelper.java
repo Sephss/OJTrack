@@ -3,6 +3,7 @@ package com.example.ojtrack.DatabaseHelpers;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
+import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
@@ -216,5 +217,8 @@ public class NotesDbHelper extends SQLiteOpenHelper {
                 cursor.getString(cursor.getColumnIndexOrThrow(COL_UPDATED_AT)),
                 cursor.getString(cursor.getColumnIndexOrThrow(COL_TIMESTAMP))
         );
+    }
+    public long getNotesCount() {
+        return DatabaseUtils.queryNumEntries(getReadableDatabase(), TABLE_NOTES);
     }
 }

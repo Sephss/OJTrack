@@ -214,4 +214,13 @@ public class OjtDbHelper extends SQLiteOpenHelper {
                 c.getLong(c.getColumnIndexOrThrow(S_BREAK)),
                 c.getLong(c.getColumnIndexOrThrow(S_BREAK_START))); // NULL reads as 0
     }
+    /** Every session (finished and running), oldest first. Used for the dashboard stats. */
+    public List<OjtSessionModel> getAllSessions() {
+        List<OjtSessionModel> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().query(T_SESSIONS, null, null, null,
+                null, null, S_IN + " ASC");
+        while (c.moveToNext()) list.add(readSession(c));
+        c.close();
+        return list;
+    }
 }

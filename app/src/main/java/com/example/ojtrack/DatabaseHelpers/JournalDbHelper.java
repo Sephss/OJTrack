@@ -3,6 +3,7 @@ package com.example.ojtrack.DatabaseHelpers;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
+import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
@@ -169,5 +170,29 @@ public class JournalDbHelper extends SQLiteOpenHelper {
             cursor.close();
         }
         return journal;
+    }
+    /** Most recently created entries, regardless of day. */
+    public List<JournalModel> getLatestJournals(int limit) {
+        List<JournalModel> list = new ArrayList<>();
+        Cursor cursor = getReadableDatabase().query(TABLE_JOURNALS, null, null, null,
+                null, null, COL_ID + " DESC", String.valueOf(limit));
+
+        while (cursor.moveToNext()) {
+            list.add(new JournalModel(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_TITLE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_DESCRIPTION)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_IMAGE_PATH)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_ENTRY_DATE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_ENTRY_TIME)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CREATED_AT)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_UPDATED_AT))));
+        }
+        cursor.close();
+        return list;
+    }
+
+    public long getTotalCount() {
+        return DatabaseUtils.queryNumEntries(getReadableDatabase(), TABLE_JOURNALS);
     }
 }
