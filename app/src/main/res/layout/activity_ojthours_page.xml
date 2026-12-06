@@ -553,7 +553,7 @@
             android:layout_width="0dp"
             android:layout_height="24dp"
             android:layout_weight="1"
-            android:src="@drawable/journal_icon" />
+            android:src="@drawable/journallog" />
 
         <ImageView
             android:id="@+id/notesBtn"

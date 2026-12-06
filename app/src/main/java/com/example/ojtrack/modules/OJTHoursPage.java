@@ -215,14 +215,17 @@ public class OJTHoursPage extends AppCompatActivity
     private void setupNavigation() {
         homePage.setOnClickListener(g -> {
             startActivity(new Intent(this, HomePage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
         journalBtn.setOnClickListener(g -> {
             startActivity(new Intent(this, JournalPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
         notePage.setOnClickListener(d -> {
             startActivity(new Intent(this, NotesPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
     }

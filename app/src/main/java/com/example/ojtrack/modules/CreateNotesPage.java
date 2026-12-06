@@ -27,6 +27,7 @@ public class CreateNotesPage extends AppCompatActivity {
     private String isPinned = "no";
     private String category = "Technical";
     private NotesDbHelper dbHelper;
+    private LinearLayout btnBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +39,7 @@ public class CreateNotesPage extends AppCompatActivity {
         noteDescription = findViewById(R.id.noteDescription);
         saveNoteBtn = findViewById(R.id.button);
         mySwitch = findViewById(R.id.mySwitch);
+        btnBack = findViewById(R.id.btnBack);
 
         dbHelper = new NotesDbHelper(this);
 
@@ -55,6 +57,9 @@ public class CreateNotesPage extends AppCompatActivity {
 
         saveNoteBtn.setOnClickListener(d -> {
             createNote();
+        });
+        btnBack.setOnClickListener(g -> {
+            finish();
         });
     }
 

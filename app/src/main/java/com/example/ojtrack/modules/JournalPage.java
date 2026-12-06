@@ -136,14 +136,17 @@ public class JournalPage extends AppCompatActivity implements JournalAdapter.OnJ
     private void setupNavigation() {
         homeBtn.setOnClickListener(v -> {
             startActivity(new Intent(this, HomePage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
         noteBtn.setOnClickListener(v -> {
             startActivity(new Intent(this, NotesPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
         ojtBtn.setOnClickListener(v -> {
             startActivity(new Intent(this, OJTHoursPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
     }

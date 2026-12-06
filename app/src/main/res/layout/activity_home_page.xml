@@ -56,9 +56,9 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_marginStart="12dp"
-            android:src="@drawable/profile"
+            android:src="@drawable/ojtracklogo"
             app:civ_border_color="@color/darktext"
-            app:civ_border_width="2dp" />
+            app:civ_border_width="1dp" />
     </LinearLayout>
 
     <ScrollView
@@ -565,7 +565,7 @@
             android:layout_width="0dp"
             android:layout_height="24dp"
             android:layout_weight="1"
-            android:src="@drawable/journal_icon" />
+            android:src="@drawable/journallog" />
 
         <ImageView
             android:id="@+id/notesBtn"

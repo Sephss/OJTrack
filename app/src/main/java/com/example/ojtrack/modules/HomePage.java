@@ -193,6 +193,7 @@ public class HomePage extends AppCompatActivity {
 
     private void openPage(Class<?> page, boolean finishHome) {
         startActivity(new Intent(this, page));
+        overridePendingTransition(0, 0);
         if (finishHome) finish();
     }
 

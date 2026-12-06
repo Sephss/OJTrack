@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NotesPage extends AppCompatActivity implements NotesAdapter.OnNoteClickListener {
-    private ImageView homeBtn, ojtBtn;
+    private ImageView homeBtn, ojtBtn, journalPage;
     private Button btnAdd;
     private EditText etSearch;
     private RecyclerView rvPinned, rvNotes;
@@ -57,6 +57,7 @@ public class NotesPage extends AppCompatActivity implements NotesAdapter.OnNoteC
         pinnedSection = findViewById(R.id.pinnedSection);
         contentLayout = findViewById(R.id.contentLayout);
         tvEmpty = findViewById(R.id.tvEmpty);
+        journalPage = findViewById(R.id.journalPage);
 
         dbHelper = new NotesDbHelper(this);
 
@@ -71,16 +72,26 @@ public class NotesPage extends AppCompatActivity implements NotesAdapter.OnNoteC
 
         homeBtn.setOnClickListener(d -> {
             startActivity(new Intent(NotesPage.this, HomePage.class));
+            overridePendingTransition(0, 0);
+            finish();
+        });
+
+
+        journalPage.setOnClickListener(d -> {
+            startActivity(new Intent(NotesPage.this, JournalPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
 
         ojtBtn.setOnClickListener(g -> {
             startActivity(new Intent(NotesPage.this, OJTHoursPage.class));
+            overridePendingTransition(0, 0);
             finish();
         });
 
         btnAdd.setOnClickListener(d ->
                 startActivity(new Intent(NotesPage.this, CreateNotesPage.class)));
+        overridePendingTransition(0, 0);
     }
 
     @Override
